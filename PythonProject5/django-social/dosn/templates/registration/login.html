@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="columns is-centered is-vcentered" style="min-height: 80vh;">
+  <div class="column is-5">
+    <div class="box p-6 has-background-white">
+      <div class="has-text-centered mb-6">
+        <span class="icon is-large has-text-primary">
+          <i class="fas fa-sign-in-alt fa-2x"></i>
+        </span>
+        <h2 class="title is-2 mt-3">ДО ВХОД</h2>
+        <p class="subtitle is-5">С возвращением, брат</p>
+      </div>
+
+      {% if form.errors %}
+      <div class="notification is-danger is-light">
+        <button class="delete"></button>
+        Неверное имя пользователя или пароль. Попробуйте снова.
+      </div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="field mb-5">
+          <label class="label">{{ form.username.label }}</label>
+          <div class="control has-icons-left">
+            {{ form.username }}
+            <span class="icon is-left">
+              <i class="fas fa-user"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="field mb-5">
+          <label class="label">{{ form.password.label }}</label>
+          <div class="control has-icons-left">
+            {{ form.password }}
+            <span class="icon is-left">
+              <i class="fas fa-lock"></i>
+            </span>
+          </div>
+        </div>
+
+        <input type="hidden" name="next" value="{{ next|default:'dosn:dashboard' }}" />
+
+        <div class="field mt-6">
+          <div class="control">
+            <button type="submit" class="button is-primary is-medium is-fullwidth py-4">
+              <span class="icon">
+                <i class="fas fa-sign-in-alt"></i>
+              </span>
+              <span>Войти</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="has-text-centered mt-5">
+        <div class="buttons is-centered">
+          <a href="{% url 'dosn:sign_up' %}" class="button is-success is-light">
+            <span class="icon">
+              <i class="fas fa-user-plus"></i>
+            </span>
+            <span>ДО ЗАРЕГИСТРИРОВАТЬСЯ</span>
+          </a>
+          <a href="{% url 'password_reset' %}" class="button is-info is-light">
+            <span class="icon">
+              <i class="fas fa-key"></i>
+            </span>
+            <span>ДО ЗАБЫЛ ПАРОЛЬ?</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .box {
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-top: 3px solid #3273dc;
+  }
+  .input {
+    height: 2.5em;
+    font-size: 1.1rem;
+  }
+  .button.is-light:hover {
+    background-color: #f5f5f5 !important;
+  }
+</style>
+
+<script>
+  // Добавляем классы Bulma к элементам формы
+  document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+    inputs.forEach(input => {
+      input.className = 'input';
+    });
+  });
+</script>
+
+{% endblock content %}

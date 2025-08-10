@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="columns is-centered is-vcentered" style="min-height: 80vh;">
+  <div class="column is-8">
+    <div class="box p-6 has-background-white" style="max-width: 800px; margin: 0 auto;">
+      <div class="has-text-centered mb-6">
+        <span class="icon is-large has-text-success">
+          <i class="fas fa-user-plus fa-2x"></i>
+        </span>
+        <h2 class="title is-2 mt-3">ДО РЕГИСТРАЦИЯ</h2>
+        <p class="subtitle is-5">Присоединяйся к братской сети</p>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="columns">
+          <div class="column is-6">
+            {% for field in form %}
+              {% if forloop.counter <= 2 %}
+              <div class="field mb-5">
+                <label class="label">{{ field.label }}</label>
+                <div class="control has-icons-left">
+                  {{ field }}
+                  <span class="icon is-left">
+                    <i class="fas fa-{% if field.name == 'username' %}user{% else %}lock{% endif %}"></i>
+                  </span>
+                </div>
+                {% if field.errors %}
+                  <p class="help is-danger">{{ field.errors }}</p>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="column is-6">
+            {% for field in form %}
+              {% if forloop.counter > 2 %}
+              <div class="field mb-5">
+                <label class="label">{{ field.label }}</label>
+                <div class="control has-icons-left">
+                  {{ field }}
+                  <span class="icon is-left">
+                    <i class="fas fa-lock"></i>
+                  </span>
+                </div>
+                {% if field.errors %}
+                  <p class="help is-danger">{{ field.errors }}</p>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="field mt-6">
+          <div class="control">
+            <button type="submit" class="button is-success is-medium is-fullwidth py-4">
+              <span class="icon">
+                <i class="fas fa-user-plus"></i>
+              </span>
+              <span>Создать аккаунт</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="has-text-centered mt-5">
+        <p class="is-size-6">Уже с нами? <a href="{% url 'login' %}" class="has-text-weight-semibold">Войти</a></p>
+        <a href="{% url 'dosn:dashboard' %}" class="button is-text mt-3">
+          <span class="icon">
+            <i class="fas fa-arrow-left"></i>
+          </span>
+          <span>На главную</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .box {
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-top: 3px solid #00d1b2;
+  }
+
+  /* Стили для полей формы */
+  .input {
+    height: 2.5em;
+    font-size: 1.1rem;
+    width: 100%;
+  }
+
+  /* Адаптация для мобильных */
+  @media screen and (max-width: 768px) {
+    .column.is-6 {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // Добавляем классы Bulma к элементам формы
+  document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input[type="text"], input[type="password"], input[type="email"]');
+    inputs.forEach(input => {
+      input.classList.add('input', 'is-medium');
+    });
+  });
+</script>
+
+{% endblock %}

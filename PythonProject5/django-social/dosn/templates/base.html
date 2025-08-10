@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>DoSocialNetwork</title>
+    <style>
+        :root {
+            --primary: #00d1b2;
+            --dark: #363636;
+            --light: #f5f5f5;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            min-height: 100vh;
+        }
+
+        .hero.is-success {
+            background: linear-gradient(135deg, #00d1b2 0%, #009eeb 100%);
+        }
+
+        .box {
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: #7a7a7a;
+        }
+
+        .button.is-donate {
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .button.is-donate:hover {
+            background-color: #00c4a7;
+        }
+
+        .navbar-item img {
+            max-height: 2.5rem;
+        }
+
+        .footer {
+            padding: 2rem 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'dosn:dashboard' %}">
+        <section class="hero is-small is-success mb-6">
+            <div class="hero-body">
+                <div class="container">
+                    <h1 class="title is-1 has-text-weight-bold">
+                        <i class="fas fa-hands-helping"></i> DoSocialNetwork
+                    </h1>
+                    <p class="subtitle is-4">
+                        Братская сеть
+                    </p>
+                </div>
+            </div>
+        </section>
+    </a>
+
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p>
+                <strong>DoSocialNetwork</strong> © 2025. Братья.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

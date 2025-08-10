@@ -1,0 +1,5 @@
+<form method="post" action="{% url 'dosn:logout' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{% url 'dosn:login' %}" />
+  <button type="submit" class="button is-light is-outlined">Выйти</button>
+</form>

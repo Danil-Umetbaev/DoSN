@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="columns is-centered">
+    <div class="column is-8">
+        <div class="box has-background-white-bis">
+            <h2 class="title is-3 has-text-centered">Все пользователи</h2>
+        </div>
+
+        {% for profile in profiles %}
+        <div class="box has-background-white">
+            <article class="media">
+                <div class="media-left">
+                    <figure class="image is-64x64">
+                        <img class="is-rounded" src="https://bulma.io/images/placeholders/96x96.png" alt="Аватар">
+                    </figure>
+                </div>
+                <div class="media-content">
+                    <div class="content">
+                        <p class="title is-4">
+                            <a href="{% url 'dosn:profile' profile.id %}">
+                                {{ profile.user.username }}
+                            </a>
+                        </p>
+                        <p class="subtitle is-6 has-text-grey-light">
+                            @{{ profile.user.username|lower }}
+                        </p>
+                    </div>
+                </div>
+                <div class="media-right">
+                    <a href="{% url 'dosn:profile' profile.id %}" class="button is-primary is-outlined">
+                        <span class="icon">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span>Профиль</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

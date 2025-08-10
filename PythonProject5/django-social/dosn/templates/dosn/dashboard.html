@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="columns">
+    <!-- Левая колонка - лента новостей -->
+    <div class="column is-8">
+        {% if user.is_authenticated %}
+        <div class="box has-background-white-bis">
+            <div class="level">
+                <div class="level-left">
+                    <h2 class="title is-4">Привет, {{ user.username }}!</h2>
+                </div>
+                <div class="level-right">
+                    <div class="buttons">
+                        <a href="{% url 'password_change' %}" class="button is-small is-info is-light">
+                            <span class="icon"><i class="fas fa-key"></i></span>
+                            <span>Сменить пароль</span>
+                        </a>
+                        {% include "registration/_logout.html" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% for don in donews %}
+<div class="box has-background-white">
+    <article class="media">
+        <div class="media-content">
+            <div class="content">
+                <p>{{ don.body }}</p>
+                <p class="is-small has-text-grey-light">
+                    @{{ don.user.username }} · {{ don.created_at|date:"d.m.Y H:i" }}
+                </p>
+            </div>
+
+            <!-- Кнопки лайков/репостов -->
+            <form method="post" class="mt-2">
+                {% csrf_token %}
+                <input type="hidden" name="post_id" value="{{ don.id }}">
+
+                <div class="buttons has-addons">
+                    <button class="button is-small is-success {% if request.user in don.likes_count.all %}is-active{% endif %}"
+                            name="likerepost" value="plusLike" type="submit">
+                        {{ don.getLikes }} 👍
+                    </button>
+
+                    <button class="button is-small is-info {% if request.user in don.repost_count.all %}is-active{% endif %}"
+                            name="likerepost" value="plusRepost" type="submit">
+                        {{ don.getReposts }} 🔄
+                    </button>
+                </div>
+            </form>
+        </div>
+    </article>
+</div>
+{% empty %}
+<div class="box has-background-white-bis">
+    <p class="has-text-centered">Нет новостей. Подпишитесь на других пользователей или создайте первую запись!</p>
+</div>
+{% endfor %}
+
+        {% else %}
+        <div class="box has-background-white-bis">
+            <div class="content has-text-centered">
+                <h3 class="title is-4">Добро пожаловать!</h3>
+                <p>Пожалуйста, <a href="{% url 'login' %}">войдите</a> или <a href="{% url 'dosn:sign_up' %}">зарегистрируйтесь</a></p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Правая колонка - меню -->
+    <div class="column is-4">
+        {% if user.is_authenticated %}
+        <div class="box has-background-white-bis">
+            <div class="buttons is-flex is-flex-direction-column">
+                <a href="{% url 'dosn:profile_list' %}" class="button is-dark is-fullwidth mb-3">
+                    <span class="icon">
+                        <i class="fas fa-users"></i>
+                    </span>
+                    <span>Все братья</span>
+                </a>
+
+                <a href="{% url 'dosn:profile' request.user.profile.id %}" class="button is-primary is-fullwidth mb-3">
+                    <span class="icon">
+                        <i class="fas fa-user-circle"></i>
+                    </span>
+                    <span>Мой профиль</span>
+                </a>
+            </div>
+
+            <div class="box mt-5">
+                <h3 class="title is-4 has-text-centered mb-4">Новая новость</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="field">
+                        <div class="control">
+                            <textarea class="textarea" name="body" placeholder="Что нового, брат?"></textarea>
+                        </div>
+                    </div>
+                    <button class="button is-success is-fullwidth is-medium mt-3"
+                            name="newDon" value="createDon" type="submit">
+                        <span class="icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </span>
+                        <span>Опубликовать</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
